@@ -12,16 +12,16 @@
   <div class="wizard-content card" id="wizard" data-program-id="{{ program.pk }}" data-start-step="{{ step }}" data-read-only="{{ read_only|yesno:'true,false' }}">
     <div class="completion-banner"><span class="completion-dot"></span><span>Los datos curriculares se cargan desde el catálogo vigente. Si encontrás un dato que falta o no coincide, pedí la corrección a administración.</span></div>
     <section class="wizard-panel" data-screen="1" aria-labelledby="screenTitle1">
-      <div class="section-heading"><div><span class="step-kicker">PASO 1 DE 5</span><h2 id="screenTitle1">Datos de la cátedra</h2></div><span class="section-icon">01</span></div>
+      <div class="section-heading"><div><span class="step-kicker">PASO 1 DE 5</span><h2 id="screenTitle1">Datos de la cátedra</h2><p class="secondary section-intro">Identificación del espacio curricular y datos del plan de estudios.</p></div><span class="section-icon">01</span></div>
       <div class="field-grid two-col">
         <label>Año académico<input type="number" min="2020" max="2100" data-key="academic_year" value="{{ program.academic_year }}" required></label>
         <label>Carrera<select data-key="career" disabled><option selected>Abogacía</option></select><small>En esta etapa SICAP incluye solo Abogacía.</small></label>
-        <label>Plan de estudios<select data-key="plan"><option value="2017">Plan 2017</option></select></label>
+        <div class="plan-card"><span class="eyebrow">PLAN DE ESTUDIOS</span><strong>Plan 2017</strong><small>Ordenanza N.º 5/2017 C.S.</small><input type="hidden" data-key="plan" value="2017"></div>
         <label>Asignatura<select id="subjectSelect" data-key="subject_id" required><option value="">Elegí una asignatura</option>{% for item in catalog %}<option value="{{ item.id }}" data-year="{{ item.year|default_if_none:'' }}" data-group="{{ item.group|escape }}" data-hours="{{ item.hours|default_if_none:'' }}" data-shift="{{ item.shift_suggestion|escape }}" data-weekly="{{ item.weekly_hours|default_if_none:'' }}" data-credits="{{ item.credits|default_if_none:'' }}" data-take="{{ item.prerequisites_to_take|escape }}" data-exam="{{ item.prerequisites_to_exam|escape }}" data-verified="{{ item.source_verified|yesno:'true,false' }}">{% if item.year %}{{ item.year }}.º año · {% else %}{{ item.group }} · {% endif %}{{ item.name }}</option>{% endfor %}</select></label>
-        <label>Año de cursado<input data-key="course_year" readonly placeholder="Se completa al elegir la asignatura"></label>
+        <label>Año vigente<input data-key="course_year" readonly placeholder="Se completa al elegir la asignatura"></label>
         <label>Turno<select data-key="shift"><option value="">No corresponde / definir</option><option>Mañana</option><option>Tarde</option><option>Ambos</option></select><small>Si hay más de un turno, confirmá el que corresponda este año.</small></label>
       </div>
-      <div class="subsection-title"><h3>Datos curriculares del plan</h3><span class="subtle-tag">Precargados</span></div>
+      <div class="subsection-title"><h3 class="section-label">Datos curriculares del plan</h3><span class="subtle-tag">Precargados</span></div>
       <div class="field-grid three-col">
         <label>Formato<input data-key="format" placeholder="Ej.: Taller"></label>
         <label>Régimen de cursado<input data-key="term" placeholder="Ej.: Semestral · 1.º cuatrimestre"></label>
@@ -34,7 +34,7 @@
         <label class="span-two">Correlatividades para rendir<textarea data-key="prerequisites_to_exam" rows="2" readonly placeholder="Se completa al elegir la asignatura"></textarea></label>
       </div>
       <p id="catalogStatus" class="field-note">Elegí la asignatura para completar los datos disponibles en el catálogo.</p>
-      <div class="subsection-title team-title"><div><h3>Equipo de cátedra</h3><p class="secondary">El nombre, el cargo y los títulos se pueden corregir antes de confirmar.</p></div><button class="button button-small button-secondary" type="button" id="addTeacher">＋ Agregar docente</button></div>
+      <div class="subsection-title team-title"><div><h3 class="section-label">Equipo de cátedra</h3><p class="secondary">El nombre, el cargo y los títulos se pueden corregir antes de confirmar.</p></div><button class="button button-small button-secondary" type="button" id="addTeacher">＋ Agregar docente</button></div>
       <div id="teamList" class="repeat-list"></div>
       <label class="check-row confirm-row"><input type="checkbox" id="teamConfirmed" data-key="team_confirmed"><span>Confirmo que los nombres, cargos y títulos del equipo de cátedra están correctos.</span></label>
     </section>

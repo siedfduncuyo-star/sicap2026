@@ -7,3 +7,5 @@
 
 .consultation-embed{width:100%;min-height:680px;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:var(--surface)}.consultation-embed iframe{display:block;width:100%;height:680px;border:0;background:#fff}.consultation-fallback{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;color:var(--muted);font-size:12px}.consultation-confirm{margin-top:14px}
 @media(max-width:640px){.consultation-embed{min-height:760px}.consultation-embed iframe{height:760px}.consultation-fallback{align-items:flex-start;flex-direction:column}}
+
+.plan-card{display:flex;flex-direction:column;justify-content:center;padding:10px 14px;border:1px solid var(--line);border-left:4px solid #C5AD68;border-radius:8px;background:var(--surface)}.plan-card strong{font-size:18px;color:var(--navy)}.plan-card small,.eyebrow{color:var(--muted)}.plan-card .eyebrow{font-size:11px;letter-spacing:.1em}.section-label{font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-left:4px solid #C5AD68;padding:8px 12px;margin:24px 0 14px;background:var(--soft);border-radius:0 7px 7px 0}.section-intro{margin-top:4px}
